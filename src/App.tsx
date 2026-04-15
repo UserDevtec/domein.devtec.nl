@@ -2,19 +2,18 @@ import { useEffect, useState } from "react";
 import { domainOffers, type DomainOffer, type Language } from "./data/domains";
 import { siteCopy, siteProfile } from "./content/siteContent";
 
-const languageStorageKey = "devtec-domain-language";
-
 function getInitialLanguage(): Language {
   if (typeof window === "undefined") {
     return "nl";
   }
 
-  const storedLanguage = window.localStorage.getItem(languageStorageKey);
-  if (storedLanguage === "nl" || storedLanguage === "en") {
-    return storedLanguage;
-  }
+  const browserLanguages = window.navigator.languages ?? [window.navigator.language];
+  const preferredLanguage = browserLanguages.find((language) => {
+    const normalized = language.toLowerCase();
+    return normalized.startsWith("nl") || normalized.startsWith("en");
+  });
 
-  return window.navigator.language.toLowerCase().startsWith("nl") ? "nl" : "en";
+  return preferredLanguage?.toLowerCase().startsWith("nl") ? "nl" : "en";
 }
 
 function formatCurrency(value: number, language: Language) {
@@ -52,68 +51,56 @@ function buildMailto(itemName: string, language: Language) {
 function DomainCard({
   domain,
   language,
-  priceLabel,
-  cardButtonPrimary,
-  cardButtonSecondary,
-  cardActionHint,
+  onOpen,
 }: {
   domain: DomainOffer;
   language: Language;
-  priceLabel: string;
-  cardButtonPrimary: string;
-  cardButtonSecondary: string;
-  cardActionHint: string;
+  onOpen: (domain: DomainOffer) => void;
 }) {
   const { label, extension } = splitDomainName(domain.name);
 
   return (
-    <article className="domain-card">
+    <button type="button" className="domain-card domain-card--button" onClick={() => onOpen(domain)}>
       <div className="domain-card__main">
-        <div className="domain-card__identity">
-          <div className="domain-card__header">
-            <h3>
-              <span>{label}</span>
-              {extension ? <span className="domain-card__extension">{extension}</span> : null}
-            </h3>
-            <p>{domain.description[language]}</p>
-          </div>
-
-          <div className="domain-card__price-block">
-            <span>{priceLabel}</span>
-            <strong>{domain.priceLabel ?? formatCurrency(domain.priceValue, language)}</strong>
-          </div>
+        <div className="domain-card__header">
+          <h3>
+            <span>{label}</span>
+            {extension ? <span className="domain-card__extension">{extension}</span> : null}
+          </h3>
+          <p>{domain.description[language]}</p>
         </div>
       </div>
 
-      <div className="domain-card__cta">
-        <a
-          className="button button--primary"
-          href={buildMailto(domain.name, language)}
-        >
-          {cardButtonPrimary}
-        </a>
-        <span className="domain-card__cta-hint">{cardActionHint}</span>
-        <a
-          className="domain-card__secondary-link"
-          href={siteProfile.linkedinUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {cardButtonSecondary}
-        </a>
+      <div className="domain-card__price-block">
+        <strong>{domain.priceLabel ?? formatCurrency(domain.priceValue, language)}</strong>
       </div>
-    </article>
+    </button>
   );
 }
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const [selectedDomain, setSelectedDomain] = useState<DomainOffer | null>(null);
   const copy = siteCopy[language];
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem(languageStorageKey, language);
   }, [language]);
+
+  useEffect(() => {
+    if (!selectedDomain) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedDomain(null);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedDomain]);
 
   return (
     <div className="app-shell">
@@ -143,7 +130,6 @@ export default function App() {
       <main id="top">
         <section className="section section--primary" id="domains">
           <div className="section-heading">
-            <span className="section-heading__eyebrow">{copy.featuredLabel}</span>
             <h2>{copy.sectionTitle}</h2>
             <p>{copy.sectionText}</p>
           </div>
@@ -154,15 +140,55 @@ export default function App() {
                 key={domain.name}
                 domain={domain}
                 language={language}
-                priceLabel={copy.domainPriceLabel}
-                cardButtonPrimary={copy.cardButtonPrimary}
-                cardButtonSecondary={copy.cardButtonSecondary}
-                cardActionHint={copy.cardActionHint}
+                onOpen={setSelectedDomain}
               />
             ))}
           </div>
         </section>
       </main>
+
+      {selectedDomain ? (
+        <div className="domain-modal" role="presentation" onClick={() => setSelectedDomain(null)}>
+          <div
+            className="domain-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="domain-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="domain-modal__close"
+              aria-label={copy.modalClose}
+              onClick={() => setSelectedDomain(null)}
+            >
+              ×
+            </button>
+            <span className="section-heading__eyebrow">{selectedDomain.name}</span>
+            <h2 id="domain-modal-title">{copy.modalTitle}</h2>
+            <p>{copy.modalText}</p>
+            <div className="domain-modal__price">
+              {selectedDomain.priceLabel ?? formatCurrency(selectedDomain.priceValue, language)}
+            </div>
+            <div className="domain-modal__actions">
+              <a
+                className="button button--primary"
+                href={buildMailto(selectedDomain.name, language)}
+              >
+                {copy.cardButtonPrimary}
+              </a>
+              <a
+                className="button button--ghost"
+                href={siteProfile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {copy.cardButtonSecondary}
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

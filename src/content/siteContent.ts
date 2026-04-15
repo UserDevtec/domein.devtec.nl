@@ -34,12 +34,13 @@ type SiteCopy = {
   featuredLabel: string;
   sectionTitle: string;
   sectionText: string;
-  domainPriceLabel: string;
   availableLabel: string;
   featuredStatusLabel: string;
   cardButtonPrimary: string;
   cardButtonSecondary: string;
-  cardActionHint: string;
+  modalTitle: string;
+  modalText: string;
+  modalClose: string;
   bundleLabel: string;
   bundleTitle: string;
   bundleText: string;
@@ -86,13 +87,14 @@ export const siteCopy: Record<Language, SiteCopy> = {
     featuredLabel: "Selectie",
     sectionTitle: "Beschikbare domeinnamen",
     sectionText:
-      "Elke kaart toont een indicatieve verkoopprijs, een korte verkooptekst en een directe aanvraagknop. Zo kunnen geinteresseerde kopers zonder omwegen reageren.",
-    domainPriceLabel: "Indicatieve vraagprijs",
+      "Klik op een domein om direct de contactopties te openen. De lijst toont alleen de naam, een korte omschrijving en de vraagprijs.",
     availableLabel: "Beschikbaar",
     featuredStatusLabel: "Uitgelicht",
     cardButtonPrimary: "Vraag dit domein aan",
-    cardButtonSecondary: "Of via LinkedIn",
-    cardActionHint: "Direct contact via info@devtec.nl",
+    cardButtonSecondary: "Via LinkedIn",
+    modalTitle: "Vraag dit domein aan",
+    modalText: "Neem direct contact op via e-mail of LinkedIn.",
+    modalClose: "Sluiten",
     bundleLabel: "Bundles",
     bundleTitle: "Bundles met korting",
     bundleText:
@@ -202,13 +204,14 @@ export const siteCopy: Record<Language, SiteCopy> = {
     featuredLabel: "Selection",
     sectionTitle: "Available domain names",
     sectionText:
-      "Each card shows an indicative sale price, a short sales description, and a direct inquiry button so interested buyers can respond without friction.",
-    domainPriceLabel: "Indicative asking price",
+      "Click a domain to open the contact options directly. The list shows only the name, a short description, and the asking price.",
     availableLabel: "Available",
     featuredStatusLabel: "Featured",
     cardButtonPrimary: "Inquire about this domain",
-    cardButtonSecondary: "Or via LinkedIn",
-    cardActionHint: "Direct contact via info@devtec.nl",
+    cardButtonSecondary: "Via LinkedIn",
+    modalTitle: "Inquire about this domain",
+    modalText: "Get in touch directly by email or LinkedIn.",
+    modalClose: "Close",
     bundleLabel: "Bundles",
     bundleTitle: "Discounted bundles",
     bundleText:

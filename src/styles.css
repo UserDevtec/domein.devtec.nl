@@ -387,9 +387,9 @@ button {
 
 .domain-card {
   position: relative;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 250px);
-  align-items: stretch;
-  gap: 1.25rem 1.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
   overflow: hidden;
   transition:
     transform 180ms ease,
@@ -406,10 +406,22 @@ button {
   opacity: 0.85;
 }
 
+.domain-card--button {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
 .domain-card:hover {
   transform: translateY(-2px);
   border-color: rgba(73, 117, 182, 0.92);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+}
+
+.domain-card:focus-visible {
+  outline: 2px solid rgba(73, 117, 182, 0.95);
+  outline-offset: 2px;
 }
 
 .domain-card__main,
@@ -422,12 +434,6 @@ button {
 .domain-card__main {
   min-width: 0;
   padding-left: 0.35rem;
-}
-
-.domain-card__identity {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem;
-  align-items: center;
 }
 
 .domain-card__header {
@@ -466,70 +472,16 @@ button {
 }
 
 .domain-card__price-block {
-  display: grid;
-  gap: 0.45rem;
-  min-width: 195px;
-  padding: 1rem 1.05rem;
-  border: 1px solid rgba(73, 117, 182, 0.28);
-  border-radius: 1.2rem;
-  background: linear-gradient(180deg, rgba(73, 117, 182, 0.14), rgba(24, 24, 24, 0.96));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-.domain-card__price-block span {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent-strong);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  justify-self: end;
+  min-width: 0;
+  padding-left: 1rem;
 }
 
 .domain-card__price-block strong {
   font-family: "Red Hat Text", sans-serif;
-  font-size: 1.75rem;
-  line-height: 0.95;
-}
-
-.domain-card__cta {
-  display: grid;
-  align-content: center;
-  gap: 0.8rem;
-  padding: 1rem 1rem 1rem 1.15rem;
-  border: 1px solid rgba(73, 117, 182, 0.18);
-  border-radius: 1.2rem;
-  background: linear-gradient(180deg, rgba(73, 117, 182, 0.08), rgba(255, 255, 255, 0.02));
-}
-
-.domain-card__cta .button {
-  width: 100%;
-  min-height: 3.25rem;
-}
-
-.domain-card__cta-hint {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.domain-card__secondary-link {
-  width: fit-content;
-  color: #8fb0de;
-  font-weight: 700;
-}
-
-.domain-card__secondary-link:hover,
-.domain-card__secondary-link:focus-visible {
-  text-decoration: underline;
-  outline: none;
-}
-
-.domain-card__meta {
-  gap: 0.9rem;
-}
-
-.domain-card__meta div {
-  display: grid;
-  gap: 0.25rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #a8c1e8;
 }
 
 .bundle-card__domains > span {
@@ -635,6 +587,68 @@ button {
   margin: 0;
 }
 
+.domain-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.domain-modal__dialog {
+  position: relative;
+  width: min(520px, 100%);
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(73, 117, 182, 0.4);
+  border-radius: 1.4rem;
+  background: #202020;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+.domain-modal__dialog h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.domain-modal__dialog p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.domain-modal__price {
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #a8c1e8;
+}
+
+.domain-modal__actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.domain-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.domain-modal__close:hover,
+.domain-modal__close:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
 @media (max-width: 980px) {
   .domain-grid,
   .domain-card,
@@ -643,19 +657,6 @@ button {
   .faq-grid,
   .bundle-card__pricing {
     grid-template-columns: 1fr;
-  }
-
-  .domain-card__identity {
-    grid-template-columns: 1fr;
-  }
-
-  .domain-card__price-block {
-    min-width: 0;
-    width: fit-content;
-  }
-
-  .domain-card__cta {
-    padding: 1rem;
   }
 }
 
@@ -687,6 +688,16 @@ button {
   .faq-card,
   .contact-panel {
     border-radius: 1.4rem;
+  }
+
+  .domain-card {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .domain-card__price-block {
+    justify-self: start;
+    padding-left: 0.35rem;
   }
 
   .stats-grid {
