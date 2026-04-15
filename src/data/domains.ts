@@ -23,73 +23,19 @@ export type BundleOffer = {
 
 export const domainOffers: DomainOffer[] = [
   {
-    name: "kademuren.nl",
-    priceValue: 1850,
+    name: "betonbrug.nl",
+    priceValue: 3000,
     category: {
-      nl: "Waterbouw en civiele techniek",
-      en: "Waterworks and civil engineering",
+      nl: "Bruggenbouw en betonconstructies",
+      en: "Bridge building and concrete structures",
     },
     audience: {
-      nl: "Sterk voor aannemers, ingenieursbureaus en projectpagina's rond kadeconstructies.",
-      en: "A strong fit for contractors, engineering firms, and quay-wall project pages.",
+      nl: "Sterk voor Nederlandse aannemers, producenten en projectsites rond betonbruggen.",
+      en: "A strong fit for Dutch contractors, manufacturers, and project sites around concrete bridges.",
     },
     description: {
-      nl: "Een direct herkenbare Nederlandse domeinnaam voor waterfront, oeververdediging en renovatieprojecten.",
-      en: "A direct and recognizable Dutch domain name for waterfront, embankment, and renovation projects.",
-    },
-    benefits: [
-      {
-        nl: "Zeer sectorspecifiek",
-        en: "Highly sector-specific",
-      },
-      {
-        nl: "Sterk voor Nederlandse vindbaarheid",
-        en: "Strong for Dutch discoverability",
-      },
-    ],
-    status: "featured",
-  },
-  {
-    name: "poldergemaal.com",
-    priceValue: 2400,
-    category: {
-      nl: "Waterbeheer en pompsystemen",
-      en: "Water management and pumping systems",
-    },
-    audience: {
-      nl: "Geschikt voor internationale zichtbaarheid rond bemaling, pompen en gemalen.",
-      en: "Suitable for international visibility around drainage, pumps, and pumping stations.",
-    },
-    description: {
-      nl: "Sterke .com-variant met een technische niche en duidelijke commerciele relevantie.",
-      en: "A strong .com variant with a technical niche and clear commercial relevance.",
-    },
-    benefits: [
-      {
-        nl: "Internationale extensie",
-        en: "International extension",
-      },
-      {
-        nl: "Ideaal naast de .nl-versie",
-        en: "Ideal alongside the .nl version",
-      },
-    ],
-    status: "available",
-  },
-  {
-    name: "poldergemaal.nl",
-    priceValue: 2100,
-    category: {
-      nl: "Waterbeheer en pompsystemen",
-      en: "Water management and pumping systems",
-    },
-    audience: {
-      nl: "Past goed bij Nederlandse projecten, servicebedrijven en technische content over gemalen.",
-      en: "A strong fit for Dutch projects, service companies, and technical content about pumping stations.",
-    },
-    description: {
-      nl: "Gerichte .nl-naam voor lokale autoriteit in waterbeheer en polderinfrastructuur.",
-      en: "A focused .nl name for local authority in water management and polder infrastructure.",
+      nl: "Gerichte .nl-domeinnaam met duidelijke technische betekenis en sterke lokale merkwaarde.",
+      en: "A focused .nl domain with clear technical meaning and strong local brand value.",
     },
     benefits: [
       {
@@ -97,65 +43,92 @@ export const domainOffers: DomainOffer[] = [
         en: "Strong Dutch-market fit",
       },
       {
-        nl: "Uitstekend combineerbaar met .com",
-        en: "Excellent when paired with the .com",
+        nl: "Waardevolle aanvulling op .com en .eu",
+        en: "A valuable addition to the .com and .eu",
       },
     ],
     status: "featured",
   },
   {
-    name: "vispassage.com",
-    priceValue: 2950,
+    name: "betonbrug.com",
+    priceValue: 3100,
     category: {
-      nl: "Ecologie en waterbouw",
-      en: "Ecology and water engineering",
+      nl: "Bruggenbouw en betonconstructies",
+      en: "Bridge building and concrete structures",
     },
     audience: {
-      nl: "Geschikt voor vismigratieprojecten, ecologische bureaus en internationale communicatie.",
-      en: "Suitable for fish migration projects, ecological consultancies, and international communication.",
+      nl: "Past bij internationale aannemers, producenten en projecten rond betonbruggen.",
+      en: "Fits international contractors, manufacturers, and projects around concrete bridges.",
     },
     description: {
-      nl: "Niche .com-domein met een duidelijke link naar ecologie, waterveiligheid en infrastructuur.",
-      en: "A niche .com domain with a clear link to ecology, water safety, and infrastructure.",
+      nl: "Sterke .com-naam met directe technische betekenis en commerciele toepasbaarheid.",
+      en: "A strong .com name with immediate technical meaning and commercial usability.",
     },
     benefits: [
       {
-        nl: "Technische niche met internationale reikwijdte",
-        en: "Technical niche with international reach",
+        nl: "Premium internationale extensie",
+        en: "Premium international extension",
       },
       {
-        nl: "Goed te bundelen met vispassage.nl",
-        en: "Pairs well with vispassage.nl",
+        nl: "Kernstuk voor een bruggenportfolio",
+        en: "A core asset for a bridge domain portfolio",
       },
     ],
     status: "featured",
   },
   {
-    name: "vispassage.nl",
-    priceValue: 2850,
+    name: "betonbrug.net",
+    priceValue: 1250,
     category: {
-      nl: "Ecologie en waterbouw",
-      en: "Ecology and water engineering",
+      nl: "Bruggenbouw en betonconstructies",
+      en: "Bridge building and concrete structures",
     },
     audience: {
-      nl: "Ideaal voor Nederlandse informatie- of projectsites over vistrappen en doorstroming.",
-      en: "Ideal for Dutch information or project sites about fish passages and flow solutions.",
+      nl: "Handig als extra merkbescherming of aanvullend domein voor technische netwerken.",
+      en: "Useful for added brand protection or as a supporting domain for technical networks.",
     },
     description: {
-      nl: "Sterke .nl-variant voor ecologische waterprojecten en specialistische content.",
-      en: "A strong .nl variant for ecological water projects and specialist content.",
+      nl: "Compact aanvullend domein voor wie de betonbrug-term breder wil afdekken.",
+      en: "A compact supporting domain for anyone wanting broader coverage around the betonbrug term.",
     },
     benefits: [
       {
-        nl: "Duidelijke Nederlandse zoekintentie",
-        en: "Clear Dutch search intent",
+        nl: "Lage instapprijs",
+        en: "Lower entry price",
       },
       {
-        nl: "Samen aantrekkelijk met .com",
-        en: "More valuable together with the .com",
+        nl: "Sterke bundelwaarde",
+        en: "Strong bundle value",
       },
     ],
-    status: "featured",
+    status: "available",
+  },
+  {
+    name: "betonbrug.eu",
+    priceValue: 1650,
+    category: {
+      nl: "Bruggenbouw en betonconstructies",
+      en: "Bridge building and concrete structures",
+    },
+    audience: {
+      nl: "Past bij Europese projectcommunicatie rond betonbruggen en infrastructuur.",
+      en: "Fits European project communication around concrete bridges and infrastructure.",
+    },
+    description: {
+      nl: "Specifieke .eu-domeinnaam voor betonconstructies en grensoverschrijdende zichtbaarheid.",
+      en: "A specific .eu domain for concrete structures and cross-border visibility.",
+    },
+    benefits: [
+      {
+        nl: "Europese positionering",
+        en: "European positioning",
+      },
+      {
+        nl: "Sterk aanvullend in een bundle",
+        en: "Strong supporting asset in a bundle",
+      },
+    ],
+    status: "available",
   },
   {
     name: "stalenbrug.com",
@@ -212,60 +185,6 @@ export const domainOffers: DomainOffer[] = [
     status: "available",
   },
   {
-    name: "betonbrug.nl",
-    priceValue: 3000,
-    category: {
-      nl: "Bruggenbouw en betonconstructies",
-      en: "Bridge building and concrete structures",
-    },
-    audience: {
-      nl: "Sterk voor Nederlandse aannemers, producenten en projectsites rond betonbruggen.",
-      en: "A strong fit for Dutch contractors, manufacturers, and project sites around concrete bridges.",
-    },
-    description: {
-      nl: "Gerichte .nl-domeinnaam met duidelijke technische betekenis en sterke lokale merkwaarde.",
-      en: "A focused .nl domain with clear technical meaning and strong local brand value.",
-    },
-    benefits: [
-      {
-        nl: "Sterke Nederlandse marktmatch",
-        en: "Strong Dutch-market fit",
-      },
-      {
-        nl: "Waardevolle aanvulling op .com en .eu",
-        en: "A valuable addition to the .com and .eu",
-      },
-    ],
-    status: "featured",
-  },
-  {
-    name: "betonbrug.eu",
-    priceValue: 1650,
-    category: {
-      nl: "Bruggenbouw en betonconstructies",
-      en: "Bridge building and concrete structures",
-    },
-    audience: {
-      nl: "Past bij Europese projectcommunicatie rond betonbruggen en infrastructuur.",
-      en: "Fits European project communication around concrete bridges and infrastructure.",
-    },
-    description: {
-      nl: "Specifieke .eu-domeinnaam voor betonconstructies en grensoverschrijdende zichtbaarheid.",
-      en: "A specific .eu domain for concrete structures and cross-border visibility.",
-    },
-    benefits: [
-      {
-        nl: "Europese positionering",
-        en: "European positioning",
-      },
-      {
-        nl: "Sterk aanvullend in een bundle",
-        en: "Strong supporting asset in a bundle",
-      },
-    ],
-    status: "available",
-  },
-  {
     name: "stalenbrug.eu",
     priceValue: 1500,
     category: {
@@ -293,55 +212,136 @@ export const domainOffers: DomainOffer[] = [
     status: "available",
   },
   {
-    name: "betonbrug.net",
-    priceValue: 1250,
+    name: "vispassage.nl",
+    priceValue: 2850,
     category: {
-      nl: "Bruggenbouw en betonconstructies",
-      en: "Bridge building and concrete structures",
+      nl: "Ecologie en waterbouw",
+      en: "Ecology and water engineering",
     },
     audience: {
-      nl: "Handig als extra merkbescherming of aanvullend domein voor technische netwerken.",
-      en: "Useful for added brand protection or as a supporting domain for technical networks.",
+      nl: "Ideaal voor Nederlandse informatie- of projectsites over vistrappen en doorstroming.",
+      en: "Ideal for Dutch information or project sites about fish passages and flow solutions.",
     },
     description: {
-      nl: "Compact aanvullend domein voor wie de betonbrug-term breder wil afdekken.",
-      en: "A compact supporting domain for anyone wanting broader coverage around the betonbrug term.",
+      nl: "Sterke .nl-variant voor ecologische waterprojecten en specialistische content.",
+      en: "A strong .nl variant for ecological water projects and specialist content.",
     },
     benefits: [
       {
-        nl: "Lage instapprijs",
-        en: "Lower entry price",
+        nl: "Duidelijke Nederlandse zoekintentie",
+        en: "Clear Dutch search intent",
       },
       {
-        nl: "Sterke bundelwaarde",
-        en: "Strong bundle value",
+        nl: "Samen aantrekkelijk met .com",
+        en: "More valuable together with the .com",
+      },
+    ],
+    status: "featured",
+  },
+  {
+    name: "vispassage.com",
+    priceValue: 2950,
+    category: {
+      nl: "Ecologie en waterbouw",
+      en: "Ecology and water engineering",
+    },
+    audience: {
+      nl: "Geschikt voor vismigratieprojecten, ecologische bureaus en internationale communicatie.",
+      en: "Suitable for fish migration projects, ecological consultancies, and international communication.",
+    },
+    description: {
+      nl: "Niche .com-domein met een duidelijke link naar ecologie, waterveiligheid en infrastructuur.",
+      en: "A niche .com domain with a clear link to ecology, water safety, and infrastructure.",
+    },
+    benefits: [
+      {
+        nl: "Technische niche met internationale reikwijdte",
+        en: "Technical niche with international reach",
+      },
+      {
+        nl: "Goed te bundelen met vispassage.nl",
+        en: "Pairs well with vispassage.nl",
+      },
+    ],
+    status: "featured",
+  },
+  {
+    name: "poldergemaal.nl",
+    priceValue: 2100,
+    category: {
+      nl: "Waterbeheer en pompsystemen",
+      en: "Water management and pumping systems",
+    },
+    audience: {
+      nl: "Past goed bij Nederlandse projecten, servicebedrijven en technische content over gemalen.",
+      en: "A strong fit for Dutch projects, service companies, and technical content about pumping stations.",
+    },
+    description: {
+      nl: "Gerichte .nl-naam voor lokale autoriteit in waterbeheer en polderinfrastructuur.",
+      en: "A focused .nl name for local authority in water management and polder infrastructure.",
+    },
+    benefits: [
+      {
+        nl: "Sterke Nederlandse marktmatch",
+        en: "Strong Dutch-market fit",
+      },
+      {
+        nl: "Uitstekend combineerbaar met .com",
+        en: "Excellent when paired with the .com",
+      },
+    ],
+    status: "featured",
+  },
+  {
+    name: "poldergemaal.com",
+    priceValue: 2400,
+    category: {
+      nl: "Waterbeheer en pompsystemen",
+      en: "Water management and pumping systems",
+    },
+    audience: {
+      nl: "Geschikt voor internationale zichtbaarheid rond bemaling, pompen en gemalen.",
+      en: "Suitable for international visibility around drainage, pumps, and pumping stations.",
+    },
+    description: {
+      nl: "Sterke .com-variant met een technische niche en duidelijke commerciele relevantie.",
+      en: "A strong .com variant with a technical niche and clear commercial relevance.",
+    },
+    benefits: [
+      {
+        nl: "Internationale extensie",
+        en: "International extension",
+      },
+      {
+        nl: "Ideaal naast de .nl-versie",
+        en: "Ideal alongside the .nl version",
       },
     ],
     status: "available",
   },
   {
-    name: "betonbrug.com",
-    priceValue: 3100,
+    name: "kademuren.nl",
+    priceValue: 1850,
     category: {
-      nl: "Bruggenbouw en betonconstructies",
-      en: "Bridge building and concrete structures",
+      nl: "Waterbouw en civiele techniek",
+      en: "Waterworks and civil engineering",
     },
     audience: {
-      nl: "Past bij internationale aannemers, producenten en projecten rond betonbruggen.",
-      en: "Fits international contractors, manufacturers, and projects around concrete bridges.",
+      nl: "Sterk voor aannemers, ingenieursbureaus en projectpagina's rond kadeconstructies.",
+      en: "A strong fit for contractors, engineering firms, and quay-wall project pages.",
     },
     description: {
-      nl: "Sterke .com-naam met directe technische betekenis en commerciele toepasbaarheid.",
-      en: "A strong .com name with immediate technical meaning and commercial usability.",
+      nl: "Een direct herkenbare Nederlandse domeinnaam voor waterfront, oeververdediging en renovatieprojecten.",
+      en: "A direct and recognizable Dutch domain name for waterfront, embankment, and renovation projects.",
     },
     benefits: [
       {
-        nl: "Premium internationale extensie",
-        en: "Premium international extension",
+        nl: "Zeer sectorspecifiek",
+        en: "Highly sector-specific",
       },
       {
-        nl: "Kernstuk voor een bruggenportfolio",
-        en: "A core asset for a bridge domain portfolio",
+        nl: "Sterk voor Nederlandse vindbaarheid",
+        en: "Strong for Dutch discoverability",
       },
     ],
     status: "featured",
